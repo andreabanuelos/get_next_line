@@ -118,26 +118,3 @@ char	*ft_rest(char *buffer)
 	free(buffer);
 	return (rest);
 }
-
-int	main(void)
-{
-	int		fd;
-	char	*line;
-
-	fd = open("prueba.txt", O_RDONLY);
-	if (fd < 0)
-	{
-		perror("Error al abrir el archivo");
-		return (1);
-	}
-	line = get_next_line(fd);
- 	while (line)
-	{
-		printf("%s", line);
-		free(line);
-		line = get_next_line(fd);
-	}
-	free(line);
-	close(fd);
-	return (0);
-}
